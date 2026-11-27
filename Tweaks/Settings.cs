@@ -7,6 +7,7 @@ public class Settings : UnityModManager.ModSettings
     public bool NoFriendlyFire = true;
     public bool RelicInfo = true;
 
+    public bool NoFatigue = false;
     public bool InfiniteArmyMovement = false;
     public bool VillageTeleportCircle = true;
     public bool NoTeleportCooldown = true;
