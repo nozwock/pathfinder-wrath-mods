@@ -35,21 +35,21 @@
 
   <ItemGroup>
     <!-- Format on build -->
-    <PackageReference Include="CSharpier.MsBuild" Version="1.2.6">
+    <PackageReference Include="CSharpier.MsBuild" Version="1.4.3">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
     </PackageReference>
 
     <!-- Allows using newer Language features in projects targeting older runtimes.
      This doesn't add any support for features that need types on runtime such as KeyValuePair deconstructing, etc. -->
-    <PackageReference Include="PolySharp" Version="1.16.0">
+    <PackageReference Include="PolySharp" Version="1.17.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
 
     <PackageReference
       Include="BepInEx.AssemblyPublicizer.MSBuild"
-      Version="0.4.2"
+      Version="0.4.3"
       PrivateAssets="all"
     />
   </ItemGroup>
