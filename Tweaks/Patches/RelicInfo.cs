@@ -29,29 +29,35 @@ namespace Nozwock.Tweaks.Patches;
 static class PatchRelicInfo
 {
     static BlueprintCrusadeEvent? GetStartEvent(BlueprintKingdomProject? project) =>
-        project?.Solutions.Entries?
-            .SelectMany(it => it.Resolutions ?? [])
+        project
+            ?.Solutions.Entries?.SelectMany(it => it.Resolutions ?? [])
             .SelectMany(it => it.Actions?.Actions ?? [])
             .OfType<KingdomActionStartEvent>()
             .Select(it => it.Event as BlueprintCrusadeEvent)
             .FirstOrDefault(it => it != null);
 
     static IEnumerable<BlueprintItem> EventChoiceItems(EventSolution choice) =>
-        choice.m_SuccessEffects?.Actions?.OfType<AddItemToPlayer>()
+        choice
+            .m_SuccessEffects?.Actions?.OfType<AddItemToPlayer>()
             .Select(it => it.ItemToGive)
             .Where(it => it != null)
-            .Distinct() ?? [];
+            .Distinct()
+        ?? [];
 
     static IEnumerable<BlueprintUnlockableFlag> EventChoiceFlags(EventSolution choice) =>
-        choice.m_SuccessEffects?.Actions?.OfType<UnlockFlag>()
+        choice
+            .m_SuccessEffects?.Actions?.OfType<UnlockFlag>()
             .Select(it => it.flag)
             .Where(it => it != null)
-            .Distinct() ?? [];
+            .Distinct()
+        ?? [];
 
     static IEnumerable<BlueprintUnlockableFlag> ConditionFlags(ConditionsChecker? checker) =>
-        checker?.Conditions?.OfType<FlagUnlocked>()
+        checker
+            ?.Conditions?.OfType<FlagUnlocked>()
             .Select(it => it.ConditionFlag)
-            .Where(it => it != null) ?? [];
+            .Where(it => it != null)
+        ?? [];
 
     static string BlueprintItemName(BlueprintItem item)
     {
@@ -76,13 +82,14 @@ static class PatchRelicInfo
     {
         var text = EventChoiceText(choice);
         var items = EventChoiceItems(choice).ToList();
-        var itemNames = items.Count > 0
-            ? string.Join(", ", items.Select(BlueprintItemName))
-            : string.Empty;
+        var itemNames =
+            items.Count > 0 ? string.Join(", ", items.Select(BlueprintItemName)) : string.Empty;
 
         if (!string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(itemNames))
         {
-            return items.Count == 1 && string.Equals(text, items[0].Name, StringComparison.OrdinalIgnoreCase)
+            return
+                items.Count == 1
+                && string.Equals(text, items[0].Name, StringComparison.OrdinalIgnoreCase)
                 ? itemNames
                 : $"{text} — {itemNames}";
         }
@@ -94,7 +101,8 @@ static class PatchRelicInfo
 
     static IEnumerable<EventSolution> GetFinalSolutions(
         BlueprintCrusadeEvent crusadeEvent,
-        IEnumerable<BlueprintUnlockableFlag>? allowedFlags)
+        IEnumerable<BlueprintUnlockableFlag>? allowedFlags
+    )
     {
         if (allowedFlags != null && !allowedFlags.Empty())
         {
@@ -140,8 +148,13 @@ static class PatchRelicInfo
         {
             // Event cards
             crusadeEvent = _event;
-            crusadeProject = allRelicProjects.FirstOrDefault(it => GetStartEvent(it) == crusadeEvent);
-            if (crusadeProject == null && !_event.EventSolutions.Any(s => !EventChoiceFlags(s).Empty()))
+            crusadeProject = allRelicProjects.FirstOrDefault(it =>
+                GetStartEvent(it) == crusadeEvent
+            );
+            if (
+                crusadeProject == null
+                && !_event.EventSolutions.Any(s => !EventChoiceFlags(s).Empty())
+            )
                 return null;
         }
 
@@ -156,7 +169,10 @@ static class PatchRelicInfo
         var allChoiceFlags = crusadeEvent.EventSolutions.SelectMany(EventChoiceFlags).ToList();
         var subEvents = !allChoiceFlags.Empty()
             ? allRelicProjects
-                .Where(it => it != crusadeProject && ConditionFlags(it.TriggerCondition).Any(allChoiceFlags.Contains))
+                .Where(it =>
+                    it != crusadeProject
+                    && ConditionFlags(it.TriggerCondition).Any(allChoiceFlags.Contains)
+                )
                 .Select(GetStartEvent)
                 .WhereNotNull()
                 .Distinct() // Due to allChoiceFlags
@@ -168,7 +184,11 @@ static class PatchRelicInfo
             sb.Append("\n");
             sb.Append(CustomEventChoiceText(choice));
 
-            foreach (var subChoice in subEvents.SelectMany(it => GetFinalSolutions(it, EventChoiceFlags(choice))))
+            foreach (
+                var subChoice in subEvents.SelectMany(it =>
+                    GetFinalSolutions(it, EventChoiceFlags(choice))
+                )
+            )
             {
                 sb.Append("\n    ");
                 sb.Append(CustomEventChoiceText(subChoice));
@@ -185,10 +205,12 @@ static class PatchRelicInfo
     [HarmonyPatch(
         typeof(KingdomUIEventWindow),
         nameof(KingdomUIEventWindow.SetDescription),
-        typeof(KingdomEventUIView))]
+        typeof(KingdomEventUIView)
+    )]
     static void KingdomUIEventWindow_SetDescription_Postfix(
         KingdomUIEventWindow __instance,
-        KingdomEventUIView kingdomEventView)
+        KingdomEventUIView kingdomEventView
+    )
     {
         if (kingdomEventView?.Blueprint == null)
             return;
@@ -208,8 +230,13 @@ static class PatchRelicInfo
     }
 
     [HarmonyPostfix]
-    [HarmonyPatch(typeof(KingdomEventDetailsConsoleView), nameof(KingdomEventDetailsConsoleView.SetDescription))]
-    static void KingdomEventDetailsConsoleView_SetDescription_Postfix(KingdomEventDetailsConsoleView __instance)
+    [HarmonyPatch(
+        typeof(KingdomEventDetailsConsoleView),
+        nameof(KingdomEventDetailsConsoleView.SetDescription)
+    )]
+    static void KingdomEventDetailsConsoleView_SetDescription_Postfix(
+        KingdomEventDetailsConsoleView __instance
+    )
     {
         try
         {

@@ -153,6 +153,7 @@ static class PatchNoFriendlyFire
         }
         return true;
     }
+
     // Enemy-only filter for abilities that ricochet.
     [HarmonyPrefix]
     [HarmonyPatch(typeof(AbilityDeliverRicochet), nameof(AbilityDeliverRicochet.CheckTarget))]
@@ -164,7 +165,15 @@ static class PatchNoFriendlyFire
         ConditionsChecker ___m_TargetCondition
     )
     {
-        if (!AbilityDeliverChain_CheckTarget_Prefix(context, unit, ref __result, ___m_TargetType, ___m_TargetCondition))
+        if (
+            !AbilityDeliverChain_CheckTarget_Prefix(
+                context,
+                unit,
+                ref __result,
+                ___m_TargetType,
+                ___m_TargetCondition
+            )
+        )
         {
             return false;
         }

@@ -56,7 +56,10 @@ static class PatchNoFatigue
         if (mechanics is null)
             return;
 
-        if (__instance.Blueprint == mechanics.FatigueBuff || __instance.Blueprint == mechanics.ExhaustedBuff)
+        if (
+            __instance.Blueprint == mechanics.FatigueBuff
+            || __instance.Blueprint == mechanics.ExhaustedBuff
+        )
         {
             if (__instance.Initiator is { } it && it.IsPlayerFaction)
             {

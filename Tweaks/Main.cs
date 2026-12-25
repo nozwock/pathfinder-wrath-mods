@@ -49,16 +49,40 @@ static class Main
             _harmony?.SetPatchCategory(nameof(Settings.RelicInfo), Settings.RelicInfo);
 
             _harmony?.SetPatchCategory(nameof(Settings.NoFatigue), Settings.NoFatigue);
-            _harmony?.SetPatchCategory(nameof(Settings.InfiniteArmyMovement), Settings.InfiniteArmyMovement);
-            _harmony?.SetPatchCategory(nameof(Settings.VillageTeleportCircle), Settings.VillageTeleportCircle);
-            _harmony?.SetPatchCategory(nameof(Settings.NoTeleportCooldown), Settings.NoTeleportCooldown);
+            _harmony?.SetPatchCategory(
+                nameof(Settings.InfiniteArmyMovement),
+                Settings.InfiniteArmyMovement
+            );
+            _harmony?.SetPatchCategory(
+                nameof(Settings.VillageTeleportCircle),
+                Settings.VillageTeleportCircle
+            );
+            _harmony?.SetPatchCategory(
+                nameof(Settings.NoTeleportCooldown),
+                Settings.NoTeleportCooldown
+            );
 
-            _harmony?.SetPatchCategory(nameof(Settings.DisableWeatherVfx), Settings.DisableWeatherVfx);
-            _harmony?.SetPatchCategory(nameof(Settings.DisableAmbientParticles), Settings.DisableAmbientParticles);
-            _harmony?.SetPatchCategory(nameof(Settings.DisableNonEssentialCombatVfx), Settings.DisableNonEssentialCombatVfx);
-            _harmony?.SetPatchCategory(nameof(Settings.DisableCosmeticDecals), Settings.DisableCosmeticDecals);
+            _harmony?.SetPatchCategory(
+                nameof(Settings.DisableWeatherVfx),
+                Settings.DisableWeatherVfx
+            );
+            _harmony?.SetPatchCategory(
+                nameof(Settings.DisableAmbientParticles),
+                Settings.DisableAmbientParticles
+            );
+            _harmony?.SetPatchCategory(
+                nameof(Settings.DisableNonEssentialCombatVfx),
+                Settings.DisableNonEssentialCombatVfx
+            );
+            _harmony?.SetPatchCategory(
+                nameof(Settings.DisableCosmeticDecals),
+                Settings.DisableCosmeticDecals
+            );
 
-            _harmony?.SetPatchCategory(nameof(Settings.DisableClothPhysics), Settings.DisableClothPhysics);
+            _harmony?.SetPatchCategory(
+                nameof(Settings.DisableClothPhysics),
+                Settings.DisableClothPhysics
+            );
             _harmony?.SetPatchCategory(nameof(Settings.HideAllCapes), Settings.HideAllCapes);
 
             BuildModeUtility.Data?.CompensateCharacterAtlasMips = Settings.FixAtlasDoubleDownscale;
@@ -75,15 +99,9 @@ static class Main
     {
         static bool Toggle(bool value, string text, string? description = null)
         {
-            var labelStyle = new GUIStyle(GUI.skin.label)
-            {
-                alignment = TextAnchor.MiddleLeft
-            };
+            var labelStyle = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft };
             labelStyle.normal.textColor = Color.gray;
-            var toggleStyle = new GUIStyle(GUI.skin.toggle)
-            {
-                alignment = TextAnchor.MiddleLeft,
-            };
+            var toggleStyle = new GUIStyle(GUI.skin.toggle) { alignment = TextAnchor.MiddleLeft };
 
             GUILayout.BeginHorizontal();
 
@@ -138,11 +156,7 @@ static class Main
         GUILayout.BeginVertical("box");
         GUILayout.Label("<b>Cheats</b>");
         {
-            CategoryToggle(
-                ref Settings.NoFatigue,
-                nameof(Settings.NoFatigue),
-                "Disable Fatigue"
-            );
+            CategoryToggle(ref Settings.NoFatigue, nameof(Settings.NoFatigue), "Disable Fatigue");
             CategoryToggle(
                 ref Settings.InfiniteArmyMovement,
                 nameof(Settings.InfiniteArmyMovement),

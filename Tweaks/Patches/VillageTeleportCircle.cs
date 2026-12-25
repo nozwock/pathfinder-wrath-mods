@@ -18,8 +18,12 @@ public static class PatchVillageTeleportCircle
     {
         try
         {
-            var bp = ResourcesLibrary.TryGetBlueprint<BlueprintSettlementBuilding>(TeleportationCircleGuid);
-            bp?.MinLevel = enabled ? SettlementState.LevelType.Village : SettlementState.LevelType.Town;
+            var bp = ResourcesLibrary.TryGetBlueprint<BlueprintSettlementBuilding>(
+                TeleportationCircleGuid
+            );
+            bp?.MinLevel = enabled
+                ? SettlementState.LevelType.Village
+                : SettlementState.LevelType.Town;
         }
         catch (Exception ex)
         {
@@ -34,7 +38,8 @@ public static class PatchVillageTeleportCircle
 
         static void Postfix()
         {
-            if (_initialized) return;
+            if (_initialized)
+                return;
             _initialized = true;
 
             OnToggle(true);

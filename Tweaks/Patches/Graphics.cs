@@ -31,7 +31,10 @@ static class PatchDisableWeatherVfx
         return false;
     }
 
-    [HarmonyPatch(typeof(WeatherCameraShakeController), nameof(WeatherCameraShakeController.Update))]
+    [HarmonyPatch(
+        typeof(WeatherCameraShakeController),
+        nameof(WeatherCameraShakeController.Update)
+    )]
     static bool WeatherCameraShakeController_Update_Prefix() => false;
 }
 
@@ -44,7 +47,8 @@ static class PatchDisableAmbientParticles
     static bool ForcedCullingRadius_SetVisible_Prefix(
         ForcedCullingRadius __instance,
         bool visible,
-        ref bool? ___m_IsVisible)
+        ref bool? ___m_IsVisible
+    )
     {
         if (visible)
         {
@@ -87,10 +91,17 @@ static class PatchDisableNonEssentialCombatVfx
 static class PatchDisableCosmeticDecals
 {
     [HarmonyPostfix]
-    [HarmonyPatch(typeof(ScreenSpaceDecalRenderer), nameof(ScreenSpaceDecalRenderer.DoCullingAndSort))]
-    static void ScreenSpaceDecalRenderer_DoCullingAndSort_Postfix(List<ScreenSpaceDecal> ___m_VisibleDecals)
+    [HarmonyPatch(
+        typeof(ScreenSpaceDecalRenderer),
+        nameof(ScreenSpaceDecalRenderer.DoCullingAndSort)
+    )]
+    static void ScreenSpaceDecalRenderer_DoCullingAndSort_Postfix(
+        List<ScreenSpaceDecal> ___m_VisibleDecals
+    )
     {
-        ___m_VisibleDecals?.RemoveAll(d => d != null && d.Type == ScreenSpaceDecal.DecalType.Default);
+        ___m_VisibleDecals?.RemoveAll(d =>
+            d != null && d.Type == ScreenSpaceDecal.DecalType.Default
+        );
     }
 }
 
@@ -136,7 +147,10 @@ static class PatchDisableClothPhysics
     // Ignore cloak collisions.
     [HarmonyPrefix]
     [HarmonyPatch(typeof(Character), nameof(Character.SetupCloakColliders))]
-    static bool Character_SetupCloakColliders_Prefix(GameObject cloakObject, List<PBDColliderBase>? additionalColliders)
+    static bool Character_SetupCloakColliders_Prefix(
+        GameObject cloakObject,
+        List<PBDColliderBase>? additionalColliders
+    )
     {
         if (cloakObject != null)
         {

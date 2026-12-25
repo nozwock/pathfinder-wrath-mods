@@ -17,11 +17,17 @@ static class PatchInfiniteArmyMovement
     /// </summary>
     static float MaxArmyMovementPoints(GlobalMapArmyState army)
     {
-        var (max, daily) = army.Data.GetArmyBonusSkills().AsEnumerable()
-            .Concat(KingdomState.Founded
-                ? KingdomState.Instance.ActiveBuffs.SelectFactComponents<ArmyGlobalMapMovementBonus>()
-                : [])
-            .Aggregate((0, 0), (acc, it) => (acc.Item1 + it.MaxMovementPoints, acc.Item2 + it.DailyMovementPoints));
+        var (max, daily) = army
+            .Data.GetArmyBonusSkills()
+            .AsEnumerable()
+            .Concat(
+                KingdomState.Founded
+                    ? KingdomState.Instance.ActiveBuffs.SelectFactComponents<ArmyGlobalMapMovementBonus>()
+                    : []
+            )
+            .Aggregate((0, 0), (acc, it) =>
+                (acc.Item1 + it.MaxMovementPoints, acc.Item2 + it.DailyMovementPoints)
+            );
         return Math.Min(BlueprintRoot.Instance.GlobalMap.MaxArmyMovementPoints + max, daily);
     }
 
