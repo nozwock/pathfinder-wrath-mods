@@ -10,7 +10,9 @@ release:
 
 [default]
 build:
-    dotnet publish -c Debug -p:ContinuousIntegrationBuild=true *.csproj
+    # Triggers CSharpier auto-format
+    dotnet build -c Debug -p:ContinuousIntegrationBuild=true *.csproj
+    dotnet publish --no-build -c Debug -p:ContinuousIntegrationBuild=true *.csproj
 
 [script]
 _copy-mod-to mods_dir type:
