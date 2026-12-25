@@ -2,108 +2,10 @@ using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using Kingmaker.Visual.CharacterSystem;
-using Kingmaker.Visual.Decals;
-using Kingmaker.Visual.Particles.ForcedCulling;
-using Kingmaker.Visual.Particles.FxSpawnSystem;
-using Kingmaker.Visual.WeatherSystem;
 using Owlcat.Runtime.Core.Physics.PositionBasedDynamics.Scene;
-using Owlcat.Runtime.Visual.Effects.WeatherSystem;
 using UnityEngine;
 
 namespace Nozwock.Tweaks.Patches;
-
-[HarmonyPatchCategory(nameof(Settings.DisableWeatherVfx))]
-[HarmonyPatch]
-static class PatchDisableWeatherVfx
-{
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(WeatherEffectController), nameof(WeatherEffectController.Update))]
-    static void WeatherEffectController_Update_Prefix(ref float weatherIntensity)
-    {
-        weatherIntensity = 0f;
-    }
-
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(WeatherThunderController), nameof(WeatherThunderController.CanSpawn))]
-    static bool WeatherThunderController_CanSpawn_Prefix(ref bool __result)
-    {
-        __result = false;
-        return false;
-    }
-
-    [HarmonyPatch(
-        typeof(WeatherCameraShakeController),
-        nameof(WeatherCameraShakeController.Update)
-    )]
-    static bool WeatherCameraShakeController_Update_Prefix() => false;
-}
-
-[HarmonyPatchCategory(nameof(Settings.DisableAmbientParticles))]
-[HarmonyPatch]
-static class PatchDisableAmbientParticles
-{
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(ForcedCullingRadius), nameof(ForcedCullingRadius.SetVisible))]
-    static bool ForcedCullingRadius_SetVisible_Prefix(
-        ForcedCullingRadius __instance,
-        bool visible,
-        ref bool? ___m_IsVisible
-    )
-    {
-        if (visible)
-        {
-            ___m_IsVisible = false;
-            foreach (var it in __instance.m_ParticleSystems)
-            {
-                if (it != null && it.isPlaying)
-                {
-                    it.Pause();
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-}
-
-[HarmonyPatchCategory(nameof(Settings.DisableNonEssentialCombatVfx))]
-[HarmonyPatch]
-static class PatchDisableNonEssentialCombatVfx
-{
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(FxSpawnController), nameof(FxSpawnController.Spawn))]
-    static bool FxSpawnController_Spawn_Prefix(FxPriority priority, ref IFxHandle __result)
-    {
-        if (priority == FxPriority.NotImportant)
-        {
-            var handle = new FxHandle(null, FxPriority.NotImportant, 0);
-            handle.HandleDestroy();
-            __result = handle;
-            return false;
-        }
-        return true;
-    }
-}
-
-// Suppresses cosmetic ground decals.
-[HarmonyPatchCategory(nameof(Settings.DisableCosmeticDecals))]
-[HarmonyPatch]
-static class PatchDisableCosmeticDecals
-{
-    [HarmonyPostfix]
-    [HarmonyPatch(
-        typeof(ScreenSpaceDecalRenderer),
-        nameof(ScreenSpaceDecalRenderer.DoCullingAndSort)
-    )]
-    static void ScreenSpaceDecalRenderer_DoCullingAndSort_Postfix(
-        List<ScreenSpaceDecal> ___m_VisibleDecals
-    )
-    {
-        ___m_VisibleDecals?.RemoveAll(d =>
-            d != null && d.Type == ScreenSpaceDecal.DecalType.Default
-        );
-    }
-}
 
 // PDB - Position-Based Dynamics
 // PDBMeshBody seemingly handles cape/cloth meshes while PDBSkinnedBody is left untouched which handles

@@ -63,23 +63,6 @@ static class Main
             );
 
             _harmony?.SetPatchCategory(
-                nameof(Settings.DisableWeatherVfx),
-                Settings.DisableWeatherVfx
-            );
-            _harmony?.SetPatchCategory(
-                nameof(Settings.DisableAmbientParticles),
-                Settings.DisableAmbientParticles
-            );
-            _harmony?.SetPatchCategory(
-                nameof(Settings.DisableNonEssentialCombatVfx),
-                Settings.DisableNonEssentialCombatVfx
-            );
-            _harmony?.SetPatchCategory(
-                nameof(Settings.DisableCosmeticDecals),
-                Settings.DisableCosmeticDecals
-            );
-
-            _harmony?.SetPatchCategory(
                 nameof(Settings.DisableClothPhysics),
                 Settings.DisableClothPhysics
             );
@@ -182,31 +165,6 @@ static class Main
         GUILayout.BeginVertical("box");
         GUILayout.Label("<b>Graphics</b>");
         {
-            CategoryToggle(
-                ref Settings.DisableWeatherVfx,
-                nameof(Settings.DisableWeatherVfx),
-                "Disable Weather VFX",
-                "(Falling snow, rain, fog particles, thunder flashes, etc.)"
-            );
-            CategoryToggle(
-                ref Settings.DisableAmbientParticles,
-                nameof(Settings.DisableAmbientParticles),
-                "Disable Ambient Particles",
-                "(Chimney smoke, local scene dust, falling particles, etc.)"
-            );
-            CategoryToggle(
-                ref Settings.DisableNonEssentialCombatVfx,
-                nameof(Settings.DisableNonEssentialCombatVfx),
-                "Disable Non-Essential Combat VFX",
-                "(Blood puddles, minor cosmetic impact sparks, etc.)"
-            );
-            CategoryToggle(
-                ref Settings.DisableCosmeticDecals,
-                nameof(Settings.DisableCosmeticDecals),
-                "Disable Cosmetic Ground Decals",
-                "(Blood splatters, footprint decals, etc.)"
-            );
-
             CategoryToggle(
                 ref Settings.DisableClothPhysics,
                 nameof(Settings.DisableClothPhysics),

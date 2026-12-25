@@ -12,11 +12,6 @@ public class Settings : UnityModManager.ModSettings
     public bool VillageTeleportCircle = true;
     public bool NoTeleportCooldown = true;
 
-    public bool DisableWeatherVfx = false;
-    public bool DisableAmbientParticles = false;
-    public bool DisableNonEssentialCombatVfx = false;
-    public bool DisableCosmeticDecals = false;
-
     public bool DisableClothPhysics = false;
     public bool HideAllCapes = false;
 
