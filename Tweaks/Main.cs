@@ -47,6 +47,10 @@ static class Main
         {
             _harmony?.SetPatchCategory(nameof(Settings.NoFriendlyFire), Settings.NoFriendlyFire);
             _harmony?.SetPatchCategory(nameof(Settings.RelicInfo), Settings.RelicInfo);
+            _harmony?.SetPatchCategory(
+                nameof(Settings.IdentifyLootItems),
+                Settings.IdentifyLootItems
+            );
 
             _harmony?.SetPatchCategory(nameof(Settings.NoFatigue), Settings.NoFatigue);
             _harmony?.SetPatchCategory(
@@ -131,6 +135,12 @@ static class Main
                 nameof(Settings.RelicInfo),
                 "Show More Relic Info",
                 "(Displays intermediate choices and final relic item rewards on relic decrees and events.)"
+            );
+            CategoryToggle(
+                ref Settings.IdentifyLootItems,
+                nameof(Settings.IdentifyLootItems),
+                "Show Unidentified Loot Details",
+                "(Shows full description for unidentified items in loot windows without identifying them.)"
             );
         }
         GUILayout.Space(4);

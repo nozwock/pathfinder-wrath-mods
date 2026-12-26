@@ -6,6 +6,7 @@ public class Settings : UnityModManager.ModSettings
 {
     public bool NoFriendlyFire = true;
     public bool RelicInfo = true;
+    public bool IdentifyLootItems = true;
 
     public bool NoFatigue = false;
     public bool InfiniteArmyMovement = false;
