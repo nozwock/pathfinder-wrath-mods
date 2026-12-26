@@ -47,6 +47,7 @@ static class Main
         {
             _harmony?.SetPatchCategory(nameof(Settings.NoFriendlyFire), Settings.NoFriendlyFire);
             _harmony?.SetPatchCategory(nameof(Settings.RelicInfo), Settings.RelicInfo);
+            _harmony?.SetPatchCategory(nameof(Settings.WorldMapDrag), Settings.WorldMapDrag);
             _harmony?.SetPatchCategory(
                 nameof(Settings.IdentifyLootItems),
                 Settings.IdentifyLootItems
@@ -135,6 +136,17 @@ static class Main
                 nameof(Settings.RelicInfo),
                 "Show More Relic Info",
                 "(Displays intermediate choices and final relic item rewards on relic decrees and events.)"
+            );
+            CategoryToggle(
+                ref Settings.WorldMapDrag,
+                nameof(Settings.WorldMapDrag),
+                "Enable World Map Mouse Drag",
+                "(Allows for panning the world map with the left mouse button.)",
+                () =>
+                {
+                    if (!Settings.WorldMapDrag)
+                        PatchWorldMapDrag.Reset();
+                }
             );
             CategoryToggle(
                 ref Settings.IdentifyLootItems,
